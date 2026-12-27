@@ -1,3 +1,6 @@
+export type Occasione = 'Lavoro' | 'Serata' | 'Weekend' | 'Casual' | 'Evento';
+export const OCCASIONI: Occasione[] = ['Lavoro', 'Serata', 'Weekend', 'Casual', 'Evento'];
+
 export interface User {
   id: string;
   username: string;
@@ -15,7 +18,7 @@ export interface Capo {
   taglia?: string;
   prezzo?: number;
   colore: string;
-  posizione?: { x: number; y: number }; // 0–1 rispetto alla foto
+  posizione?: { x: number; y: number };
 }
 
 export interface Post {
@@ -24,11 +27,12 @@ export interface Post {
   foto: string;
   didascalia: string;
   luogo?: string;
+  occasione?: Occasione;
   capi: Capo[];
   likeIds: string[];
   repostIds: string[];
   creatoIl: string;
-  nelGuardaroba?: boolean; // default true
+  nelGuardaroba?: boolean;
 }
 
 export interface Commento {
