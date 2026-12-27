@@ -1,21 +1,21 @@
 export interface User {
-    id: string;
-    username: string;
-    nome: string;
-    avatar: string;
-    bio?: string;
-    followerIds?: string[];
-    seguitiIds?: string[];
+  id: string;
+  username: string;
+  nome: string;
+  avatar: string;
+  bio?: string;
+  followerIds: string[];
+  seguitiIds: string[];
 }
 
 export interface Capo {
   id: string;
-  nome: string;        // "Giacca oversize"
-  marca: string;       // "Zara"
+  nome: string;
+  marca: string;
   taglia?: string;
   prezzo?: number;
-  colore: string;      // per lo swatch
-  posizione?: { x: number; y: number }; // tag sulla foto (0–1)
+  colore: string;
+  posizione?: { x: number; y: number }; // 0–1 rispetto alla foto
 }
 
 export interface Post {
@@ -27,7 +27,8 @@ export interface Post {
   capi: Capo[];
   likeIds: string[];
   repostIds: string[];
-  creatoIl: string;    // ISO date
+  creatoIl: string;
+  nelGuardaroba?: boolean; // default true
 }
 
 export interface Commento {
